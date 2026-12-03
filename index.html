@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>فتح قفل السكربت - M7clr</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131720;
+      --border: #232a3b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --yt: #ef4444;
+      --yt-hover: #dc2626;
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --green: #10b981;
+      --green-hover: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #181e2c 0%, var(--bg) 70%);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-sub { background: var(--yt); }
+    .btn-sub:hover:not(:disabled) { background: var(--yt-hover); transform: translateY(-1px); }
+
+    .btn-like { background: var(--blue); }
+    .btn-like:hover:not(:disabled) { background: var(--blue-hover); transform: translateY(-1px); }
+
+    .btn-done {
+      background: #1f2937 !important;
+      border-color: #374151 !important;
+      color: #34d399 !important;
+      cursor: default !important;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .unlock-box {
+      background: #0b0e14;
+      border: 1px dashed #374151;
+      border-radius: 14px;
+      padding: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .unlock-box.unlocked {
+      border-style: solid;
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .code-preview {
+      background: #07090d;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12.5px;
+      color: #a7f3d0;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      margin-bottom: 14px;
+      user-select: all;
+      display: none;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      background: #1f2937;
+      color: #9ca3af;
+      cursor: not-allowed;
+      transition: 0.2s;
+    }
+
+    .copy-btn.ready {
+      background: var(--green);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .copy-btn.ready:hover {
+      background: var(--green-hover);
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #34d399;
+      min-height: 18px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="badge">خطوتين لفتح السكربت</span>
+    <h1>أكمل الخطوات لنسخ السكربت</h1>
+    <p class="subtitle">اضغط على الأزرار بالترتيب وانتظر بضع ثوانٍ ليتم التحقق وفتح قفل النسخ تلقائياً.</p>
+
+    <div class="steps">
+      <button id="subBtn" class="step-btn btn-sub" type="button">
+        <span>1. اشتراك في القناة</span>
+        <span id="subStatus" class="status-tag">مطلوب</span>
+      </button>
+
+      <button id="likeBtn" class="step-btn btn-like" type="button" disabled>
+        <span>2. لايك للفيديو</span>
+        <span id="likeStatus" class="status-tag">مقفل</span>
+      </button>
+    </div>
+
+    <div id="unlockBox" class="unlock-box">
+      <div id="codePreview" class="code-preview"></div>
+      <button id="copyBtn" class="copy-btn" type="button" disabled>🔒 السكربت مقفل (أكمل الخطوات أعلاه)</button>
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <div class="footer">M7clr</div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. روابط القناة والفيديو:
+    // ==========================================
+    const subscribeUrl = "https://youtube.com/@m7clr?si=OpFbP6VmkG-31qLE";
+    const likeUrl = "https://youtu.be/Goezpe6HShQ";
+
+    // ==========================================
+    // 2. السكربت المحمي (جاهز للنسخ بالكامل):
+    // ==========================================
+    const targetScript = 'loadstring(game:HttpGet("https://scriptblox.com/raw/Blox-Fruits-Axonic-or-Auto-Farm-Open-Sourced-Xeno-Supported-237140"))()';
+
+    const subBtn = document.getElementById("subBtn");
+    const subStatus = document.getElementById("subStatus");
+    const likeBtn = document.getElementById("likeBtn");
+    const likeStatus = document.getElementById("likeStatus");
+    const unlockBox = document.getElementById("unlockBox");
+    const codePreview = document.getElementById("codePreview");
+    const copyBtn = document.getElementById("copyBtn");
+    const toast = document.getElementById("toast");
+
+    let subDone = false;
+    let likeDone = false;
+
+    function runStepTimer(button, statusEl, seconds, onComplete) {
+      button.disabled = true;
+      let remaining = seconds;
+      statusEl.textContent = `جاري التحقق (${remaining}ث)...`;
+
+      const timer = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          statusEl.textContent = `جاري التحقق (${remaining}ث)...`;
+        } else {
+          clearInterval(timer);
+          button.classList.add("btn-done");
+          statusEl.textContent = "تم ✓";
+          onComplete();
+        }
+      }, 1000);
+    }
+
+    subBtn.addEventListener("click", () => {
+      if (subDone) return;
+      window.open(subscribeUrl, "_blank", "noopener,noreferrer");
+
+      runStepTimer(subBtn, subStatus, 6, () => {
+        subDone = true;
+        likeBtn.disabled = false;
+        likeStatus.textContent = "مطلوب";
+      });
+    });
+
+    likeBtn.addEventListener("click", () => {
+      if (!subDone || likeDone) return;
+      window.open(likeUrl, "_blank", "noopener,noreferrer");
+
+      runStepTimer(likeBtn, likeStatus, 6, () => {
+        likeDone = true;
+        unlockContent();
+      });
+    });
+
+    function unlockContent() {
+      unlockBox.classList.add("unlocked");
+      codePreview.textContent = targetScript;
+      codePreview.style.display = "block";
+
+      copyBtn.disabled = false;
+      copyBtn.classList.add("ready");
+      copyBtn.textContent = "📋 نسخ السكربت الآن";
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      if (!likeDone) return;
+      try {
+        await navigator.clipboard.writeText(targetScript);
+        toast.textContent = "تم نسخ السكربت بنجاح! جاهز للصق.";
+        copyBtn.textContent = "✅ تم النسخ";
+      } catch {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = targetScript;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        toast.textContent = "تم نسخ السكربت بنجاح!";
+        copyBtn.textContent = "✅ تم النسخ";
+      }
+    });
+  </script>
+</body>
+</html>
